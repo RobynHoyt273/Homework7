@@ -18,19 +18,17 @@ function getTimeGreeting() {
 function daysUntilDeadline(deadlineDate) {
     const now = new Date();
     const deadline = new Date(deadlineDate);
-
     const diffMs = deadline - now;
-    const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-
-    return days;
+    return days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+    console.log("DOMloaded");
+
     const greetingElement = document.getElementById("greetingMessage");
     if (greetingElement) {
-        const timeGreeting = getTimeGreeting();
         greetingElement.textContent =
-            timeGreeting + ", my name is " + name + "! Welcome to my portfolio!";
+            '${getTimeGreeting()}, my name is ${name}! Welcome to my portfolio!'
     }
 
     const daysLeft = daysUntilDeadline("March 30, 2026");
@@ -43,17 +41,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const resumeButton = document.getElementById("resumenBtn");
     if (resumeButton) {
-        resumeButton.addEventListener("click", function (e) {
-            if (hasDownloadedResume) return;
+        console.log("resumeBtn not found!");
+    }
+        
+    resumeButton.addEventListener("click", function (e) {
+        if (hasDownloadedResume) return;
 
-            e.preventDefault();
+        e.preventDefault();
 
-            setTimeout(function () {
-                alert("Your resume is downloaded successfully!");
-                hasDownloadedResume = true;
+        setTimeout(function () {
+            alert("Your resume is downloaded successfully!");
+            hasDownloadedResume = true;
 
-                window.location.href = resumeButton.href;
+            const a = document.createElement("a");
+            a.href = resumeButton.href;
+            a.setAttribute("download", "");
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
             }, 2000);
         });
-    }
-});
+    });
