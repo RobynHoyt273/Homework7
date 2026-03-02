@@ -19,16 +19,16 @@ function daysUntilDeadline(deadlineDate) {
     const now = new Date();
     const deadline = new Date(deadlineDate);
     const diffMs = deadline - now;
-    return days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    console.log("DOMloaded");
+    console.log("DOM loaded");
 
     const greetingElement = document.getElementById("greetingMessage");
     if (greetingElement) {
         greetingElement.textContent =
-            '${getTimeGreeting()}, my name is ${name}! Welcome to my portfolio!'
+            `${getTimeGreeting()}, my name is ${name}! Welcome to my portfolio!`;
     }
 
     const daysLeft = daysUntilDeadline("March 30, 2026");
@@ -39,9 +39,10 @@ document.addEventListener("DOMContentLoaded", function () {
         daysDisplay.textContent = "Days remaining: " + daysLeft;
     }
 
-    const resumeButton = document.getElementById("resumenBtn");
-    if (resumeButton) {
+    const resumeButton = document.getElementById("resumeBtn");
+    if (!resumeButton) {
         console.log("resumeBtn not found!");
+        return;
     }
         
     resumeButton.addEventListener("click", function (e) {
